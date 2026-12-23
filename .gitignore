@@ -1,0 +1,10 @@
+# Started by nexus. Keep secrets and this machine's nexus files out of git.
+.env
+.env.*
+!.env.example
+.nexus/
+.owner
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

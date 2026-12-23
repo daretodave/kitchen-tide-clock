@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3b4f">
+  <title>Kitchen Tide Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Kitchen Tide Clock</h1>
+      <p class="now" id="now" aria-live="off"></p>
+    </header>
+
+    <section class="clock-area" aria-labelledby="status">
+      <div class="dial-box">
+        <svg class="dial" id="dial" viewBox="-110 -110 220 220" role="img" aria-label="Tide clock">
+          <title>Tide clock dial</title>
+          <defs>
+            <clipPath id="face-clip"><circle r="96"/></clipPath>
+          </defs>
+          <circle class="rim" r="104"/>
+          <circle class="face" r="96"/>
+          <g clip-path="url(#face-clip)">
+            <g id="water" class="water">
+              <path id="wave-back" class="wave back" d=""/>
+              <path id="wave-front" class="wave front" d=""/>
+            </g>
+          </g>
+          <g id="ticks" class="ticks"></g>
+          <text class="word high" y="-62">HIGH</text>
+          <text class="word low" y="72">LOW</text>
+          <text class="word side" x="62" y="4" transform="rotate(90 62 0)">FALLING</text>
+          <text class="word side" x="-62" y="4" transform="rotate(-90 -62 0)">RISING</text>
+          <g id="hand" class="hand">
+            <path class="hand-tail" d="M0 0 L0 22"/>
+            <path class="hand-blade" d="M-5 6 L0 -84 L5 6 Z"/>
+            <circle class="hand-cap" r="8"/>
+            <circle class="hand-pin" r="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="readout">
+        <p class="status" id="status" aria-live="polite">Set the last high tide to start the clock.</p>
+        <p class="sub" id="sub"></p>
+        <dl class="times" id="times" hidden>
+          <div><dt>Next high</dt><dd id="next-high"></dd></div>
+          <div><dt>Next low</dt><dd id="next-low"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="settings" aria-labelledby="set-heading">
+      <h2 id="set-heading">Last high tide</h2>
+      <p class="hint" id="hint">Check a tide table, a harbour board, or just look at the water. Enter when it was last at its highest.</p>
+
+      <form id="form" class="set-form">
+        <label for="when">Date and time</label>
+        <div class="row">
+          <input type="datetime-local" id="when" name="when" required>
+          <button type="submit" class="btn primary">Set</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+
+      <div class="row actions">
+        <button type="button" class="btn" id="now-btn">High tide is now</button>
+      </div>
+
+      <div class="nudge" role="group" aria-labelledby="nudge-label">
+        <span id="nudge-label">Running off? Nudge it:</span>
+        <button type="button" class="btn small" id="earlier" aria-label="10 minutes earlier">− 10 min</button>
+        <button type="button" class="btn small" id="later" aria-label="10 minutes later">+ 10 min</button>
+      </div>
+
+      <p class="saved" id="saved" aria-live="polite"></p>
+      <button type="button" class="link" id="clear" hidden>Clear setting</button>
+    </section>
+
+    <footer class="foot">
+      <p>Works out the tide from a 12 hour 25 minute cycle. It's a helpful guide, not a navigation tool — check an official tide table before heading out on the water.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
